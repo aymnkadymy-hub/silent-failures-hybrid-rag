@@ -1,12 +1,40 @@
-# Silent Failures in Hybrid Retrieval-Augmented Generation: code, results and data
+# Silent Failures in Hybrid Retrieval-Augmented Generation: Cost, Detection, Localization and Containment
 
-Code, stored results and data descriptions for the paper
+Code, stored results and data descriptions supporting the manuscript. The revised manuscript has been submitted to *Advances in Distributed Computing and Artificial Intelligence Journal* (ADCAIJ); it is not accepted or published.
 
-> Khudaier, A. H., & Yousef, A. K. *Silent Failures in Hybrid Retrieval-Augmented Generation: Cost, Detection, Localization and Containment.* Submitted to *Advances in Distributed Computing and Artificial Intelligence Journal* (ADCAIJ).
+## Authors and affiliations
 
-Department of Artificial Intelligence Engineering, Al-Safwa University, Karbala, Iraq.
+1. **Ali Hassan Khudaier** (first and corresponding author) — Department of Artificial Intelligence Engineering, Al-Safwa University, Karbala, Iraq. [ORCID: 0000-0001-7802-3825](https://orcid.org/0000-0001-7802-3825)
+2. **Dunya Hakim Hammood** — Department of Computer Science, College of Computer Science and Information Technology, University of Kerbala, Karbala, Iraq.
+3. **Ayman Kazim Yousef** — Department of Artificial Intelligence Engineering, Al-Safwa University, Karbala, Iraq. [ORCID: 0009-0006-7409-9367](https://orcid.org/0009-0006-7409-9367) · [GitHub: aymnkadymy-hub](https://github.com/aymnkadymy-hub)
 
-This repository is public so that readers, editors and reviewers can check the results of the paper. All rights reserved.
+## Author contributions
+
+- **Ali Hassan Khudaier:** Conceptualization, Methodology, Formal analysis (the theoretical framework, the equations and the proofs).
+- **Dunya Hakim Hammood:** Formal analysis (the mathematical equations, the mathematical proofs and the theory of the algorithms).
+- **Ayman Kazim Yousef:** Software, Investigation, Validation, Data curation (the implementation and the testing of all experiments).
+
+This repository is public so that readers, editors and reviewers can check and reproduce the results of the manuscript. All rights reserved.
+
+## Citation
+
+Please cite the manuscript as:
+
+> Khudaier, A. H., Hammood, D. H., & Yousef, A. K. (2026). *Silent Failures in Hybrid Retrieval-Augmented Generation: Cost, Detection, Localization and Containment* [Unpublished manuscript]. Submitted to *Advances in Distributed Computing and Artificial Intelligence Journal* (ADCAIJ).
+
+BibTeX:
+
+```bibtex
+@unpublished{khudaier2026silent,
+  author = {Khudaier, Ali Hassan and Hammood, Dunya Hakim and Yousef, Ayman Kazim},
+  title = {Silent Failures in Hybrid Retrieval-Augmented Generation: Cost, Detection, Localization and Containment},
+  year = {2026},
+  note = {Unpublished manuscript submitted to Advances in Distributed Computing and Artificial Intelligence Journal (ADCAIJ)},
+  url = {https://github.com/aymnkadymy-hub/silent-failures-hybrid-rag}
+}
+```
+
+Machine-readable software and manuscript citation metadata is provided in [CITATION.cff](CITATION.cff).
 
 ## What is here
 
