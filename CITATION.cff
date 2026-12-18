@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this software and its stored results, please cite the manuscript in preferred-citation."
+title: "Silent Failures in Hybrid Retrieval-Augmented Generation: code, results and data"
+type: software
+authors:
+  - given-names: Ayman Kazim
+    family-names: Yousef
+    affiliation: "Department of Artificial Intelligence Engineering, Al-Safwa University, Karbala, Iraq"
+    orcid: "https://orcid.org/0009-0006-7409-9367"
+    website: "https://github.com/aymnkadymy-hub"
+repository-code: "https://github.com/aymnkadymy-hub/silent-failures-hybrid-rag"
+preferred-citation:
+  type: unpublished
+  title: "Silent Failures in Hybrid Retrieval-Augmented Generation: Cost, Detection, Localization and Containment"
+  authors:
+    - given-names: Ali Hassan
+      family-names: Khudaier
+      affiliation: "Department of Artificial Intelligence Engineering, Al-Safwa University, Karbala, Iraq"
+      orcid: "https://orcid.org/0000-0001-7802-3825"
+    - given-names: Dunya Hakim
+      family-names: Hammood
+      affiliation: "Department of Computer Science, College of Computer Science and Information Technology, University of Kerbala, Karbala, Iraq"
+    - given-names: Ayman Kazim
+      family-names: Yousef
+      affiliation: "Department of Artificial Intelligence Engineering, Al-Safwa University, Karbala, Iraq"
+      orcid: "https://orcid.org/0009-0006-7409-9367"
+  contact:
+    - given-names: Ali Hassan
+      family-names: Khudaier
+      affiliation: "Department of Artificial Intelligence Engineering, Al-Safwa University, Karbala, Iraq"
+      orcid: "https://orcid.org/0000-0001-7802-3825"
+  year: 2026
+  status: submitted
+  notes: "Unpublished manuscript submitted to Advances in Distributed Computing and Artificial Intelligence Journal (ADCAIJ); not accepted or published."
+  url: "https://github.com/aymnkadymy-hub/silent-failures-hybrid-rag"
