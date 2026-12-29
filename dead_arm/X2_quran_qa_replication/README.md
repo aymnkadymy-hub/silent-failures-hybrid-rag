@@ -3,9 +3,9 @@
 **Data.** Qur'an QA 2023 Task A (Malhas, Mansour and Elsayed, ArabicNLP 2023).
 - **Collection:** 1,266 passages, the Thematic Qur'an Passage Collection.
 - **Questions:** 213 answer-bearing questions in Modern Standard Arabic. Of 251, 37 have no answer by design and one (504) has no relevance judgments.
-- **Licence:** CC BY-NC-ND 4.0. Used locally for non-commercial research, not redistributed; checksums in `~/research/rag-papers-2026-10-27/external/quran_qa_2023/`.
+- **Licence:** CC BY-NC-ND 4.0. Used locally for non-commercial research, not redistributed; checksums in [data/SHA256SUMS_QURAN_QA_2023.txt](../../data/SHA256SUMS_QURAN_QA_2023.txt).
 
-**Method.** Predictions were registered first (`PREDICTIONS.md`); the run is `x2_run.py`, with the GPU thermal guard (76 s).
+**Method.** Predictions were registered first ([PREDICTIONS.md](PREDICTIONS.md)); the run is [x2_run.py](x2_run.py), with the GPU thermal guard (76 s).
 - Encoders and settings as in X1.
 - BM25 is this study's own implementation, not the deployed service's.
 - RRF (k = 60) at list lengths 48 and 200.
@@ -14,7 +14,7 @@
 - **C1.** On the dev questions, our BM25 matches the organisers' BM25 run exactly at R@10 (9 of 21, 42.9%). At R@20 it is higher, 57.1%; the organisers' run apparently lists only 10 passages per question.
 - **C2.** The working dense arm reaches R@10 68.1%, against 41.3% for BM25.
 
-**Results** (`results/x2_results.json`; recall in %):
+**Results** ([x2_results.json](../results/x2_results.json); recall in %):
 
 | Condition | Dense R@10 | Fused R@10 (N = 48) | Fused R@20 (N = 48) | Fused R@20 (N = 200) |
 |---|---|---|---|---|
