@@ -10,7 +10,19 @@ The study asks what happens when one part of a hybrid lexical/dense retriever fa
 - **Review the controller:** see the [repository map](#repository-map), then the [first-phase hypotheses](controller/results/hypotheses.md) and [second-phase verdicts](controller/results/v2/hypotheses_v2.json) (including unsupported hypotheses).
 - **Check a result:** the [paper evidence index](#paper-evidence-index) links reported tables and figures to their stored outputs and producing scripts. [Reproduction steps](#reproducing) distinguish checks that need no external dataset from full reruns.
 
-For example, on the 213 answer-bearing Qur'an QA questions with input lists of length 48, fused recall@20 is 76.1% with the working dense arm, 40.8% with the collapsed tokenizer, and 49.8% with BM25 alone. The [stored X2 results](dead_arm/results/x2_results.json) record these values; they are specific to that experiment.
+### Two results at a glance
+
+On the 213 answer-bearing Qur'an QA questions (X2), input lists of length 48 gave the following recall@20. The working system combines lexical BM25 retrieval and dense retrieval; a silent failure can produce a ranked list even when the dense component stops providing useful scores.
+
+| X2 retrieval condition | Recall@20 |
+|---|---:|
+| Working hybrid | 76.1% |
+| Hybrid with collapsed tokenizer | 40.8% |
+| BM25 alone | 49.8% |
+
+Source: [stored X2 results](dead_arm/results/x2_results.json). These values are specific to X2.
+
+On the confirmatory ArguAna testbed (T4), the query-scoped controller CIFC-Q had mean damage per 1,000 fault queries of 143.1, compared with 189.0 for the circuit-breaker baseline across 14 faults (H20). Its minimum availability outside the store fault was 98.40%; the availability hypothesis H21 was not supported. See the [second-phase verdicts](controller/results/v2/hypotheses_v2.json).
 
 The data sources, checksums and access restrictions are documented in [data/README.md](data/README.md) and [DATA_AVAILABILITY.md](DATA_AVAILABILITY.md). The frozen T1 package and raw INT8 reranker runs are not redistributed. The repository is public for manuscript review, not offered under an open-source license. All rights reserved.
 
