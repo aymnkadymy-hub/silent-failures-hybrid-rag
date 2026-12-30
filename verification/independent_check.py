@@ -1,14 +1,27 @@
 """Independent re-derivation (own code) of the I01 numbers from the per-question records."""
-import json, sys, collections
+import argparse
+import collections
+import json
+from pathlib import Path
 import numpy as np
 from scipy.stats import binomtest
-X1 = sys.argv[1]; X2 = sys.argv[2]
-rows = json.load(open(f'{X1}/per_question.json'))
+from rank_utils import rank_is_hit as hit
+
+
+def read_result(path: Path):
+    with path.open(encoding="utf-8") as result:
+        return json.load(result)
+
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("x1_results", type=Path)
+parser.add_argument("x2_results", type=Path)
+args = parser.parse_args()
+rows = read_result(args.x1_results / "per_question.json")
 by = collections.defaultdict(dict)   # (cond,pool) -> qid -> row
 for r in rows:
     by[(r['cond'], r['pool'])][r['qid']] = r
 def bank_ids(name):
-    ex = next(iter(by[('on','bake')].values()))
     ids = []
     for q, r in by[('on','bake')].items():
         if name == 'n5dev' and r['set']=='n5' and r['split']=='dev': ids.append(q)
@@ -18,7 +31,6 @@ def bank_ids(name):
     return sorted(ids)
 sets = collections.Counter((r['set'], r['split']) for r in by[('on','bake')].values())
 print('banks:', dict(sets))
-hit = lambda rank, k: isinstance(rank, int) and rank <= k
 def recall(cond, pool, ids, field, k):
     d = by[(cond, pool)]
     return np.mean([hit(d[q][field], k) for q in ids])
@@ -59,7 +71,9 @@ print('\nrand1 prod pool gold rank identical to BM25-only for', f'{100*same:.1f}
 for c in ['minilm', 'unk', 'rand1', 'off']:
     print(f'  prod pool R@20 {c}: {100*recall(c, "prod", ids, "pool_gold_rank", 20):.1f}')
 # ---- X2
-q2 = json.load(open(f'{X2}/x2_per_question.json')); n = len(q2); print(f'\n== X2 Quran QA n={n}')
+q2 = read_result(args.x2_results / 'x2_per_question.json')
+n = len(q2)
+print(f'\n== X2 Quran QA n={n}')
 for c in ['on', 'minilm', 'unk', 'rand1', 'rand2', 'rand3', 'off']:
     s = []
     if c != 'off': s.append(f"dense R10 {100*np.mean([hit(r[c+'|dense_rank'],10) for r in q2]):.1f}")
